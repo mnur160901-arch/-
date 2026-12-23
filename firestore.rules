@@ -1,0 +1,349 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Core Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isBootstrapSuperAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email == 'khobarmubtada0901@gmail.com' &&
+        request.auth.token.email_verified == true;
+    }
+
+    function isSuperAdmin() {
+      return isBootstrapSuperAdmin() || (
+        isSignedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isStaffAdmin() {
+      return isSuperAdmin() || (
+        isSignedIn() &&
+        exists(/databases/$(database)/documents/staff_admins/$(request.auth.uid))
+      );
+    }
+
+    function isPimpinan() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.roleCode == 'PIMPINAN' &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'APPROVED';
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isOptionalBoundedString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    // --- Schema Validators ---
+    function isValidAdminMarker(data, adminId) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'createdAt']) &&
+        data.uid is string && data.uid == adminId &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 120 &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidStaffAdminMarker(data, adminId) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'approvedBy', 'createdAt']) &&
+        data.uid is string && data.uid == adminId &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 120 &&
+        isOptionalBoundedString(data, 'approvedBy', 120) &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidUstazProfile(data) {
+      return data.keys().hasAll(['kodeUstaz', 'namaLengkap', 'kelompokKajian', 'isActive', 'visibility', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'userId', 'kodeUstaz', 'namaLengkap', 'jenisKelamin', 'noHp',
+          'email', 'alamat', 'keahlian', 'kelompokKajian', 'isActive',
+          'visibility', 'updatedAt'
+        ]) &&
+        isOptionalBoundedString(data, 'userId', 128) &&
+        data.kodeUstaz is string && data.kodeUstaz.size() >= 2 && data.kodeUstaz.size() <= 40 &&
+        data.namaLengkap is string && data.namaLengkap.size() >= 2 && data.namaLengkap.size() <= 100 &&
+        (!( 'jenisKelamin' in data ) || data.jenisKelamin in ['L', 'P']) &&
+        isOptionalBoundedString(data, 'noHp', 30) &&
+        isOptionalBoundedString(data, 'email', 120) &&
+        isOptionalBoundedString(data, 'alamat', 200) &&
+        isOptionalBoundedString(data, 'keahlian', 120) &&
+        data.kelompokKajian is string && data.kelompokKajian.size() >= 1 && data.kelompokKajian.size() <= 100 &&
+        data.isActive is bool &&
+        data.visibility == 'PESANTREN_STAFF' &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'fullName', 'email', 'roleCode', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'uid', 'fullName', 'googleName', 'email', 'phone', 'phoneNormalized',
+          'roleCode', 'status', 'linkedSantriNis', 'linkedSantriNames',
+          'approvalNote', 'approvedBy', 'authProvider', 'createdAt', 'updatedAt'
+        ]) &&
+        data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100 &&
+        isOptionalBoundedString(data, 'googleName', 100) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 120 &&
+        isOptionalBoundedString(data, 'phone', 30) &&
+        isOptionalBoundedString(data, 'phoneNormalized', 24) &&
+        data.roleCode in ['SUPER_ADMIN', 'ADMIN', 'PIMPINAN', 'USTAZ', 'WALI_SANTRI', 'ALUMNI'] &&
+        data.status in ['PENDING', 'APPROVED', 'REJECTED'] &&
+        isOptionalBoundedString(data, 'linkedSantriNis', 300) &&
+        isOptionalBoundedString(data, 'linkedSantriNames', 500) &&
+        isOptionalBoundedString(data, 'approvalNote', 300) &&
+        isOptionalBoundedString(data, 'approvedBy', 120) &&
+        isOptionalBoundedString(data, 'authProvider', 40) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAlumniProfile(data) {
+      return data.keys().hasAll(['userId', 'nis', 'namaLengkap', 'tahunLulus', 'angkatan', 'visibility', 'verified', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'userId', 'nis', 'namaLengkap', 'jenisKelamin', 'tahunMasuk', 'tahunLulus',
+          'angkatan', 'kelasTerakhir', 'pekerjaan', 'instansi', 'kotaDomisili',
+          'pesanTestimoni', 'visibility', 'verified', 'createdAt', 'updatedAt'
+        ]) &&
+        data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.nis is string && data.nis.size() >= 1 && data.nis.size() <= 40 &&
+        data.namaLengkap is string && data.namaLengkap.size() >= 2 && data.namaLengkap.size() <= 100 &&
+        (!( 'jenisKelamin' in data ) || data.jenisKelamin in ['L', 'P']) &&
+        isOptionalBoundedString(data, 'tahunMasuk', 10) &&
+        data.tahunLulus is string && data.tahunLulus.size() >= 4 && data.tahunLulus.size() <= 10 &&
+        data.angkatan is string && data.angkatan.size() >= 2 && data.angkatan.size() <= 40 &&
+        isOptionalBoundedString(data, 'kelasTerakhir', 50) &&
+        isOptionalBoundedString(data, 'pekerjaan', 80) &&
+        isOptionalBoundedString(data, 'instansi', 100) &&
+        isOptionalBoundedString(data, 'kotaDomisili', 60) &&
+        isOptionalBoundedString(data, 'pesanTestimoni', 400) &&
+        data.visibility == 'ALUMNI_NETWORK' &&
+        data.verified is bool &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSantriLookup(data) {
+      return data.keys().hasAll(['ownerId', 'nis', 'namaLengkap', 'kelas', 'status', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'ownerId', 'nis', 'namaLengkap', 'kelas', 'kelompokKajian',
+          'ustazPengampuNama', 'waliPhoneNormalized', 'status', 'updatedAt'
+        ]) &&
+        data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 &&
+        data.nis is string && data.nis.size() >= 2 && data.nis.size() <= 40 &&
+        data.namaLengkap is string && data.namaLengkap.size() >= 2 && data.namaLengkap.size() <= 100 &&
+        data.kelas is string && data.kelas.size() >= 1 && data.kelas.size() <= 60 &&
+        isOptionalBoundedString(data, 'kelompokKajian', 80) &&
+        isOptionalBoundedString(data, 'ustazPengampuNama', 100) &&
+        isOptionalBoundedString(data, 'waliPhoneNormalized', 24) &&
+        data.status is string && data.status.size() >= 2 && data.status.size() <= 30 &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidWaliPhoneIndex(data) {
+      return data.keys().hasAll(['ownerId', 'phoneNormalized', 'santriNisList', 'santriNamesList', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'phoneNormalized', 'santriNisList', 'santriNamesList', 'updatedAt']) &&
+        data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 &&
+        data.phoneNormalized is string && data.phoneNormalized.size() >= 6 && data.phoneNormalized.size() <= 24 &&
+        data.santriNisList is list && data.santriNisList.size() <= 20 &&
+        (data.santriNisList.size() == 0 || data.santriNisList[0] is string) &&
+        data.santriNamesList is list && data.santriNamesList.size() <= 20 &&
+        (data.santriNamesList.size() == 0 || data.santriNamesList[0] is string) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['actorUid', 'actorName', 'actorRole', 'modul', 'aksi', 'detail', 'createdAt']) &&
+        data.keys().hasOnly(['actorUid', 'actorName', 'actorRole', 'modul', 'aksi', 'detail', 'createdAt']) &&
+        data.actorUid is string && data.actorUid == request.auth.uid &&
+        data.actorName is string && data.actorName.size() >= 1 && data.actorName.size() <= 100 &&
+        data.actorRole is string && data.actorRole.size() >= 1 && data.actorRole.size() <= 50 &&
+        data.modul is string && data.modul.size() >= 1 && data.modul.size() <= 60 &&
+        data.aksi is string && data.aksi.size() >= 1 && data.aksi.size() <= 60 &&
+        data.detail is string && data.detail.size() >= 1 && data.detail.size() <= 500 &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidAppMeta(data) {
+      return data.keys().hasAll(['developerEmail', 'projectId', 'databaseId', 'appName', 'updatedAt']) &&
+        data.keys().hasOnly(['developerEmail', 'projectId', 'databaseId', 'appName', 'syncNote', 'updatedAt']) &&
+        data.developerEmail is string && data.developerEmail.size() >= 3 && data.developerEmail.size() <= 120 &&
+        data.projectId is string && data.projectId.size() >= 3 && data.projectId.size() <= 120 &&
+        data.databaseId is string && data.databaseId.size() >= 3 && data.databaseId.size() <= 160 &&
+        data.appName is string && data.appName.size() >= 1 && data.appName.size() <= 60 &&
+        isOptionalBoundedString(data, 'syncNote', 300) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    // --- Collection Rules ---
+
+    // Super Admin (Pengembang) markers
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && (request.auth.uid == adminId || isSuperAdmin());
+      allow list: if isBootstrapSuperAdmin();
+      allow create, update: if isSignedIn() && isValidId(adminId) && isBootstrapSuperAdmin() && isValidAdminMarker(incoming(), adminId);
+      allow delete: if false;
+    }
+
+    // Approved Admin Terpadu markers (managed strictly by Super Admin)
+    match /staff_admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && (request.auth.uid == adminId || isStaffAdmin());
+      allow list: if isSuperAdmin();
+      allow create, update: if isSignedIn() && isValidId(adminId) && isSuperAdmin() && isValidStaffAdminMarker(incoming(), adminId);
+      allow delete: if isSuperAdmin() && isValidId(adminId);
+    }
+
+    // Online user profiles + approval workflow
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isStaffAdmin() || isPimpinan());
+      // Super Admin, approved Admin Terpadu, and approved Pimpinan (read-only) can list registered users & Wali-Anak links
+      allow list: if isStaffAdmin() || isPimpinan();
+
+      allow create: if isSignedIn() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        (
+          (isBootstrapSuperAdmin() && incoming().roleCode == 'SUPER_ADMIN' && incoming().status == 'APPROVED') ||
+          (incoming().roleCode in ['WALI_SANTRI', 'ALUMNI'] && incoming().status == 'APPROVED') ||
+          (incoming().roleCode in ['ADMIN', 'PIMPINAN', 'USTAZ'] && incoming().status == 'PENDING')
+        );
+
+      allow update: if isSignedIn() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          // Tier 1a: Super Admin approves/rejects/adjusts any account
+          (isSuperAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'fullName', 'googleName', 'phone', 'phoneNormalized', 'roleCode', 'status',
+            'linkedSantriNis', 'linkedSantriNames', 'approvalNote', 'approvedBy', 'updatedAt'
+          ])) ||
+          // Tier 1b: Approved Admin Terpadu can confirm/reject USTAZ/PIMPINAN/WALI_SANTRI/ALUMNI & update child link (never ADMIN/SUPER_ADMIN)
+          (isStaffAdmin() &&
+            !(existing().roleCode in ['SUPER_ADMIN', 'ADMIN']) &&
+            !(incoming().roleCode in ['SUPER_ADMIN', 'ADMIN']) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'roleCode', 'status', 'linkedSantriNis', 'linkedSantriNames', 'approvalNote', 'approvedBy', 'updatedAt'
+            ])) ||
+          // Tier 2a: User updates their own contact/child link info without escalating role/status
+          (request.auth.uid == userId &&
+            incoming().roleCode == existing().roleCode &&
+            incoming().status == existing().status &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'fullName', 'phone', 'phoneNormalized', 'linkedSantriNis', 'linkedSantriNames', 'updatedAt'
+            ])) ||
+          // Tier 2b: Rejected user resubmits registration with proper status gate
+          (request.auth.uid == userId &&
+            existing().status == 'REJECTED' &&
+            (
+              (incoming().roleCode in ['WALI_SANTRI', 'ALUMNI'] && incoming().status == 'APPROVED') ||
+              (incoming().roleCode in ['ADMIN', 'PIMPINAN', 'USTAZ'] && incoming().status == 'PENDING')
+            ) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'fullName', 'googleName', 'phone', 'phoneNormalized', 'roleCode', 'status',
+              'linkedSantriNis', 'linkedSantriNames', 'approvalNote', 'updatedAt'
+            ]))
+        );
+
+      allow delete: if isSuperAdmin() && isValidId(userId);
+    }
+
+    // Alumni directory (auto-created strictly when a user registers as ALUMNI; zero PII fields)
+    match /alumni_cloud/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (existing().visibility == 'ALUMNI_NETWORK' || request.auth.uid == userId || isSuperAdmin());
+      allow list: if isSignedIn() && resource.data.visibility == 'ALUMNI_NETWORK';
+
+      allow create: if isSignedIn() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        isValidAlumniProfile(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        (
+          isSuperAdmin() ||
+          getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.roleCode == 'ALUMNI'
+        );
+
+      allow update: if isSignedIn() &&
+        isValidId(userId) &&
+        isValidAlumniProfile(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          isSuperAdmin() ||
+          (request.auth.uid == userId && incoming().diff(existing()).affectedKeys().hasOnly([
+            'namaLengkap', 'jenisKelamin', 'tahunMasuk', 'tahunLulus', 'angkatan',
+            'kelasTerakhir', 'pekerjaan', 'instansi', 'kotaDomisili', 'pesanTestimoni', 'updatedAt'
+          ]))
+        );
+
+      allow delete: if isSuperAdmin() && isValidId(userId);
+    }
+
+    // Approved Ustaz directory synced across Super Admin, Admin, and shared devices
+    match /ustaz_cloud/{ustazId} {
+      allow get: if isSignedIn() && isValidId(ustazId);
+      allow list: if isSignedIn() && resource.data.visibility == 'PESANTREN_STAFF';
+      allow create, update: if isSignedIn() && isValidId(ustazId) && isStaffAdmin() && isValidUstazProfile(incoming());
+      allow delete: if isStaffAdmin() && isValidId(ustazId);
+    }
+
+    // Direct NIS lookup for Wali Santri synchronization (managed by Super Admin & Admin Terpadu)
+    match /santri_lookup/{nis} {
+      allow get: if isSignedIn() && isValidId(nis);
+      allow list: if isStaffAdmin() || isPimpinan();
+      allow create, update: if isSignedIn() && isValidId(nis) && isStaffAdmin() && isValidSantriLookup(incoming());
+      allow delete: if isStaffAdmin() && isValidId(nis);
+    }
+
+    // Direct normalized phone lookup index for automatic Wali Santri child syncing
+    match /wali_phone_index/{phoneNormalized} {
+      allow get: if isSignedIn() && isValidId(phoneNormalized);
+      allow list: if isStaffAdmin();
+      allow create, update: if isSignedIn() && isValidId(phoneNormalized) && isStaffAdmin() && isValidWaliPhoneIndex(incoming());
+      allow delete: if isStaffAdmin() && isValidId(phoneNormalized);
+    }
+
+    // Immutable cloud audit logs
+    match /cloud_audit_logs/{logId} {
+      allow get: if (isStaffAdmin() || isPimpinan()) && isValidId(logId);
+      allow list: if isStaffAdmin() || isPimpinan();
+      allow create: if isSignedIn() && isValidId(logId) && isValidAuditLog(incoming());
+      allow update, delete: if false;
+    }
+
+    // Developer / Google AI Studio sync metadata
+    match /app_meta/{metaId} {
+      allow get: if isSignedIn() && isValidId(metaId);
+      allow list: if false;
+      allow create, update: if isSignedIn() && isValidId(metaId) && isSuperAdmin() && isValidAppMeta(incoming());
+      allow delete: if false;
+    }
+  }
+}

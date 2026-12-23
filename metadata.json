@@ -1,0 +1,8 @@
+{
+  "name": "Remix MY RIMUT",
+  "description": "Manajemen Informasi Riyadlul Muttaqien — Sistem informasi dan manajemen Pondok Pesantren Riyadlul Muttaqien terpadu dengan pendidikan, kajian kitab kuning, keuangan terpisah, zakat, shodaqoh, dana pembangunan, jadwal sholat personal, dan dakwah Islami.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

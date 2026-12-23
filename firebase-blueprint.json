@@ -1,0 +1,197 @@
+{
+  "entities": {
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted marker document identifying Super Admin (Pengembang) accounts.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID of the Super Admin." },
+        "email": { "type": "string", "description": "Verified developer Google email." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be submitted via FieldValue.serverTimestamp()." }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "CloudUserProfile": {
+      "title": "CloudUserProfile",
+      "description": "Online user account profile with role approval workflow (Super Admin approves Admin/Pimpinan/Ustaz; Wali Santri & Alumni auto-approved).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "fullName": { "type": "string", "description": "Account display name chosen by user (distinct from Google account name)." },
+        "googleName": { "type": "string", "description": "Reference name from Google Sign-In profile." },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "phoneNormalized": { "type": "string" },
+        "roleCode": {
+          "type": "string",
+          "enum": ["SUPER_ADMIN", "ADMIN", "PIMPINAN", "USTAZ", "WALI_SANTRI", "ALUMNI"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "APPROVED", "REJECTED"]
+        },
+        "linkedSantriNis": { "type": "string", "description": "Comma-separated santri NIS values synced for Wali Santri." },
+        "linkedSantriNames": { "type": "string", "description": "Comma-separated santri names synced for Wali Santri." },
+        "approvalNote": { "type": "string" },
+        "approvedBy": { "type": "string" },
+        "authProvider": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be submitted via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be submitted via FieldValue.serverTimestamp()." }
+      },
+      "required": ["uid", "fullName", "email", "roleCode", "status", "createdAt", "updatedAt"]
+    },
+    "CloudAlumniProfile": {
+      "title": "CloudAlumniProfile",
+      "description": "Alumni directory entry auto-created strictly upon Alumni account registration (no manual add form).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "nis": { "type": "string" },
+        "namaLengkap": { "type": "string" },
+        "jenisKelamin": { "type": "string", "enum": ["L", "P"] },
+        "tahunMasuk": { "type": "string" },
+        "tahunLulus": { "type": "string" },
+        "angkatan": { "type": "string" },
+        "kelasTerakhir": { "type": "string" },
+        "pekerjaan": { "type": "string" },
+        "instansi": { "type": "string" },
+        "kotaDomisili": { "type": "string" },
+        "pesanTestimoni": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["ALUMNI_NETWORK"] },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be submitted via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be submitted via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "nis", "namaLengkap", "tahunLulus", "angkatan", "visibility", "verified", "createdAt", "updatedAt"]
+    },
+    "SantriLookup": {
+      "title": "SantriLookup",
+      "description": "Non-sensitive santri lookup record keyed by NIS for immediate Wali Santri linking.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "nis": { "type": "string" },
+        "namaLengkap": { "type": "string" },
+        "kelas": { "type": "string" },
+        "kelompokKajian": { "type": "string" },
+        "ustazPengampuNama": { "type": "string" },
+        "waliPhoneNormalized": { "type": "string" },
+        "status": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be submitted via FieldValue.serverTimestamp()." }
+      },
+      "required": ["ownerId", "nis", "namaLengkap", "kelas", "status", "updatedAt"]
+    },
+    "WaliPhoneIndex": {
+      "title": "WaliPhoneIndex",
+      "description": "Lookup index keyed by normalized Wali phone number so Wali Santri accounts auto-sync with their children immediately.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "phoneNormalized": { "type": "string" },
+        "santriNisList": { "type": "array" },
+        "santriNamesList": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be submitted via FieldValue.serverTimestamp()." }
+      },
+      "required": ["ownerId", "phoneNormalized", "santriNisList", "santriNamesList", "updatedAt"]
+    },
+    "CloudAuditLog": {
+      "title": "CloudAuditLog",
+      "description": "Immutable cloud audit record for online registrations, role approvals, and sync actions.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actorRole": { "type": "string" },
+        "modul": { "type": "string" },
+        "aksi": { "type": "string" },
+        "detail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be submitted via FieldValue.serverTimestamp()." }
+      },
+      "required": ["actorUid", "actorName", "actorRole", "modul", "aksi", "detail", "createdAt"]
+    },
+    "AppMetaConfig": {
+      "title": "AppMetaConfig",
+      "description": "Publicly readable app sync metadata linked to the developer Google AI Studio account.",
+      "type": "object",
+      "properties": {
+        "developerEmail": { "type": "string" },
+        "projectId": { "type": "string" },
+        "databaseId": { "type": "string" },
+        "appName": { "type": "string" },
+        "syncNote": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be submitted via FieldValue.serverTimestamp()." }
+      },
+      "required": ["developerEmail", "projectId", "databaseId", "appName", "updatedAt"]
+    },
+    "StaffAdminMarker": {
+      "title": "StaffAdminMarker",
+      "description": "Trusted marker identifying approved Admin Terpadu accounts synced by Super Admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "approvedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "CloudUstazProfile": {
+      "title": "CloudUstazProfile",
+      "description": "Approved Ustaz directory synced across Super Admin, Admin, and shared devices for class & santri assignment.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "kodeUstaz": { "type": "string" },
+        "namaLengkap": { "type": "string" },
+        "jenisKelamin": { "type": "string", "enum": ["L", "P"] },
+        "noHp": { "type": "string" },
+        "email": { "type": "string" },
+        "alamat": { "type": "string" },
+        "keahlian": { "type": "string" },
+        "kelompokKajian": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["PESANTREN_STAFF"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["kodeUstaz", "namaLengkap", "kelompokKajian", "isActive", "visibility", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Super Admin (Pengembang) privilege markers."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/CloudUserProfile" },
+      "description": "Online user accounts and approval status."
+    },
+    "/alumni_cloud/{userId}": {
+      "schema": { "$ref": "#/entities/CloudAlumniProfile" },
+      "description": "Auto-registered alumni directory records (no PII)."
+    },
+    "/santri_lookup/{nis}": {
+      "schema": { "$ref": "#/entities/SantriLookup" },
+      "description": "Direct NIS lookup for Wali Santri synchronization."
+    },
+    "/wali_phone_index/{phoneNormalized}": {
+      "schema": { "$ref": "#/entities/WaliPhoneIndex" },
+      "description": "Direct phone lookup index for automatic Wali Santri child syncing."
+    },
+    "/cloud_audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/CloudAuditLog" },
+      "description": "Immutable cloud audit trail."
+    },
+    "/staff_admins/{adminId}": {
+      "schema": { "$ref": "#/entities/StaffAdminMarker" },
+      "description": "Approved Admin Terpadu privilege markers."
+    },
+    "/ustaz_cloud/{ustazId}": {
+      "schema": { "$ref": "#/entities/CloudUstazProfile" },
+      "description": "Approved Ustaz directory synced for santri binaan & class assignment."
+    },
+    "/app_meta/{metaId}": {
+      "schema": { "$ref": "#/entities/AppMetaConfig" },
+      "description": "Developer & Google AI Studio sync metadata."
+    }
+  }
+}

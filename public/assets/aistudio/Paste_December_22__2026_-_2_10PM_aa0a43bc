@@ -1,0 +1,1714 @@
+Berikut **PROMPT UTUH MASTER MY RIMUT** yang sudah menggabungkan seluruh fitur dan pembaruan sebelumnya. Prompt ini disusun untuk digunakan langsung di **Google Antigravity** agar pengembangan aplikasi dilakukan secara menyeluruh, mulai dari database, desain, sistem login, keuangan, zakat, shodaqoh, dana pembangunan, jadwal sholat personal, alarm adzan, hingga aplikasi Android.
+
+\# MASTER PROMPT PEMBUATAN APLIKASI MY RIMUT\
+\## MANAJEMEN INFORMASI RIYADLUL MUTTAQIEN\
+\
+Bertindaklah sebagai Senior Full-Stack Developer, Software Architect, UI/UX Designer, Database Engineer, dan Mobile App Developer.\
+\
+Saya ingin membuat sebuah sistem informasi dan manajemen pesantren berbasis online dengan nama:\
+\
+\*\*MY RIMUT\*\*\
+\*\*Manajemen Informasi Riyadlul Muttaqien\*\*\
+\
+Aplikasi ini dibuat khusus untuk Pondok Pesantren Riyadlul Muttaqien.\
+\
+Bangun aplikasi secara profesional, modern, aman, responsif, mudah digunakan, dan benar-benar berfungsi. Jangan hanya membuat desain atau prototype. Buat sistem dengan database, autentikasi, hak akses, fitur CRUD, laporan, integrasi, serta aplikasi yang siap diuji dan dikembangkan menjadi produk online.\
+\
+\---\
+\
+\# A. IDENTITAS DAN PLATFORM APLIKASI\
+\
+Nama aplikasi: MY RIMUT\
+\
+Nama lengkap: Manajemen Informasi Riyadlul Muttaqien.\
+\
+Nama lembaga: Pondok Pesantren Riyadlul Muttaqien.\
+\
+Android Application ID:\
+\
+\`id.riyadlulmuttaqien.myrimut\`\
+\
+Platform:\
+1\. Website aplikasi.\
+2\. Progressive Web App (PWA).\
+3\. Aplikasi Android APK.\
+4\. Dashboard administrasi berbasis web.\
+\
+Gunakan desain modern Islami dengan kombinasi:\
+\- Hijau sebagai warna utama.\
+\- Putih sebagai warna dasar.\
+\- Emas sebagai aksen.\
+\- Tampilan bersih, elegan, profesional, dan tidak terlalu ramai.\
+\
+Gunakan logo Pondok Pesantren Riyadlul Muttaqien yang dapat diunggah dan diganti oleh Admin.\
+\
+Bahasa aplikasi: Bahasa Indonesia.\
+\
+Format mata uang: Rupiah (IDR).\
+\
+Format tanggal: Indonesia.\
+\
+Zona waktu default lembaga: Asia/Jakarta, tetapi jadwal sholat harus menggunakan zona waktu lokasi masing-masing pengguna.\
+\
+\---\
+\
+\# B. TEKNOLOGI YANG DIGUNAKAN\
+\
+Gunakan teknologi:\
+\
+Frontend:\
+\- React.\
+\- TypeScript.\
+\- Vite.\
+\- Tailwind CSS.\
+\- Shadcn/UI.\
+\- Lucide Icons.\
+\
+Backend:\
+\- Supabase.\
+\- PostgreSQL.\
+\- Supabase Authentication.\
+\- Supabase Storage.\
+\- Supabase Row Level Security (RLS).\
+\- Supabase Edge Functions apabila diperlukan.\
+\
+Mobile:\
+\- Capacitor.\
+\- Android Studio.\
+\- Android APK.\
+\
+Deployment:\
+\- Vercel atau Netlify untuk frontend.\
+\- Supabase untuk backend dan database.\
+\- GitHub untuk penyimpanan source code.\
+\
+Pastikan arsitektur aplikasi mudah dikembangkan dan dipelihara.\
+\
+Jangan menyimpan password dalam bentuk teks biasa.\
+\
+Jangan pernah mengekspos Supabase Service Role Key ke frontend.\
+\
+Gunakan environment variables dan sediakan file \`.env.example\`.\
+\
+\---\
+\
+\# C. SISTEM LOGIN DAN HAK AKSES\
+\
+Buat sistem login menggunakan email/username dan password.\
+\
+Sediakan beberapa role:\
+\
+1\. Super Admin.\
+2\. Admin.\
+3\. Pimpinan Pesantren.\
+4\. Ustaz.\
+5\. Bendahara.\
+6\. Petugas Zakat.\
+7\. Petugas Pembangunan.\
+8\. Wali Santri.\
+\
+Hak akses harus berbeda sesuai jabatan.\
+\
+\*\*Super Admin:\*\*\
+\- Mengelola seluruh sistem.\
+\- Mengelola akun dan role.\
+\- Mengatur konfigurasi aplikasi.\
+\- Mengakses seluruh modul sesuai kewenangan.\
+\
+\*\*Admin:\*\*\
+\- Mengelola data santri.\
+\- Mengelola ustaz.\
+\- Mengelola absensi.\
+\- Mengelola perizinan.\
+\- Mengelola kegiatan.\
+\- Mengelola pengumuman.\
+\- Melihat laporan sesuai hak akses.\
+\
+\*\*Pimpinan Pesantren:\*\*\
+\- Melihat dashboard keseluruhan.\
+\- Melihat laporan pendidikan dan keuangan.\
+\- Melihat laporan pembangunan.\
+\- Memberikan persetujuan transaksi sesuai kewenangan.\
+\- Mengawasi aktivitas pesantren.\
+\
+\*\*Ustaz:\*\*\
+\- Melihat kelompok kajian.\
+\- Mengelola absensi kelompok yang menjadi tanggung jawabnya.\
+\- Mengelola materi kajian kitab kuning.\
+\- Mencatat hafalan dan setoran kitab kuning.\
+\- Memberikan penilaian.\
+\- Melihat data santri sesuai kelompok yang diampu.\
+\
+\*\*Bendahara:\*\*\
+\- Mengelola penerimaan dan pengeluaran.\
+\- Mengelola pembayaran santri.\
+\- Mengelola zakat dan shodaqoh.\
+\- Mengelola dana pembangunan.\
+\- Mengelola laporan keuangan.\
+\
+\*\*Petugas Zakat:\*\*\
+\- Mengelola data muzaki.\
+\- Mencatat penerimaan zakat.\
+\- Mengelola data mustahik.\
+\- Mencatat penyaluran zakat sesuai kewenangan.\
+\
+\*\*Petugas Pembangunan:\*\*\
+\- Mengelola data program pembangunan.\
+\- Mengunggah dokumentasi.\
+\- Memperbarui progres pembangunan.\
+\- Menginput kebutuhan dan pengeluaran sesuai kewenangan.\
+\
+\*\*Wali Santri:\*\*\
+\- Melihat data anaknya sendiri.\
+\- Melihat absensi.\
+\- Melihat perizinan.\
+\- Melihat perkembangan kajian kitab kuning.\
+\- Melihat pembayaran dan tagihan anak.\
+\- Membaca pengumuman.\
+\- Melihat kegiatan pesantren.\
+\- Mengakses jadwal sholat berdasarkan lokasi masing-masing.\
+\- Mengaktifkan alarm adzan.\
+\- Membaca quotes Islami.\
+\- Membaca artikel mini dan ceramah.\
+\
+Pastikan setiap role tidak dapat mengakses data yang bukan menjadi kewenangannya.\
+\
+Terapkan pengamanan menggunakan RLS Supabase di database, bukan hanya menyembunyikan menu di frontend.\
+\
+\---\
+\
+\# D. DASHBOARD UTAMA\
+\
+Buat dashboard yang berbeda sesuai role pengguna.\
+\
+Dashboard Admin menampilkan:\
+\
+\- Total santri.\
+\- Santri aktif.\
+\- Santri tidak aktif.\
+\- Total ustaz.\
+\- Total kelompok kajian.\
+\- Statistik kehadiran.\
+\- Statistik perizinan.\
+\- Statistik kajian kitab kuning.\
+\- Statistik hafalan dan setoran.\
+\- Total pemasukan.\
+\- Total pengeluaran.\
+\- Saldo keuangan.\
+\- Tagihan santri.\
+\- Tunggakan pembayaran.\
+\- Penerimaan zakat.\
+\- Penerimaan shodaqoh.\
+\- Dana pembangunan.\
+\- Aktivitas terbaru.\
+\- Pengumuman terbaru.\
+\
+Dashboard Wali Santri menampilkan:\
+\
+\- Identitas anak.\
+\- Status santri.\
+\- Absensi terbaru.\
+\- Riwayat perizinan.\
+\- Perkembangan kajian kitab kuning.\
+\- Hafalan dan setoran kitab.\
+\- Tagihan pembayaran.\
+\- Riwayat pembayaran.\
+\- Pengumuman.\
+\- Jadwal sholat personal.\
+\- Quotes Islami hari ini.\
+\- Artikel mini terbaru.\
+\- Ceramah terbaru.\
+\
+Dashboard Bendahara menampilkan:\
+\- Total pemasukan.\
+\- Total pengeluaran.\
+\- Saldo kas.\
+\- Tagihan.\
+\- Tunggakan.\
+\- Penerimaan zakat.\
+\- Penerimaan shodaqoh.\
+\- Dana pembangunan.\
+\- Grafik keuangan.\
+\
+\---\
+\
+\# E. MODUL DATA SANTRI\
+\
+Buat manajemen data santri lengkap.\
+\
+Data santri:\
+\- NIS.\
+\- Nama lengkap.\
+\- Jenis kelamin.\
+\- Tempat lahir.\
+\- Tanggal lahir.\
+\- Alamat.\
+\- Nomor HP.\
+\- Nama ayah.\
+\- Nama ibu.\
+\- Nomor HP wali.\
+\- Alamat wali.\
+\- Kelas atau kelompok.\
+\- Tanggal masuk.\
+\- Status santri.\
+\- Foto santri.\
+\- Catatan.\
+\
+Fitur:\
+\- Tambah data.\
+\- Edit data.\
+\- Hapus dengan mekanisme yang aman.\
+\- Pencarian.\
+\- Filter.\
+\- Detail santri.\
+\- Riwayat santri.\
+\- Import Excel.\
+\- Export Excel.\
+\- Cetak kartu identitas santri.\
+\
+Sediakan penghubung antara data santri dan akun wali santri.\
+\
+Satu wali dapat mengelola lebih dari satu anak apabila memiliki beberapa anak yang menjadi santri.\
+\
+\---\
+\
+\# F. MODUL DATA USTAZ\
+\
+Data ustaz:\
+\- ID ustaz.\
+\- Nama lengkap.\
+\- Jenis kelamin.\
+\- Nomor HP.\
+\- Alamat.\
+\- Keahlian atau mata pelajaran.\
+\- Kelompok kajian.\
+\- Status aktif.\
+\- Foto.\
+\- Catatan.\
+\
+Fitur:\
+\- Tambah.\
+\- Edit.\
+\- Hapus.\
+\- Pencarian.\
+\- Filter.\
+\- Riwayat mengajar.\
+\- Laporan.\
+\
+\---\
+\
+\# G. MODUL ABSENSI SANTRI\
+\
+Buat sistem absensi harian.\
+\
+Status:\
+\- Hadir.\
+\- Izin.\
+\- Sakit.\
+\- Tanpa keterangan.\
+\
+Fitur:\
+\- Absensi per kelompok.\
+\- Absensi per kelas.\
+\- Absensi harian.\
+\- Absensi mingguan.\
+\- Absensi bulanan.\
+\- Rekap kehadiran.\
+\- Grafik kehadiran.\
+\- Cetak laporan PDF.\
+\- Export Excel.\
+\
+Sistem harus mencegah absensi ganda pada santri, tanggal, dan sesi yang sama.\
+\
+Wali santri hanya dapat melihat absensi anaknya sendiri.\
+\
+\---\
+\
+\# H. MODUL PERIZINAN SANTRI\
+\
+Buat fitur perizinan santri.\
+\
+Data:\
+\- Nama santri.\
+\- NIS.\
+\- Tanggal pengajuan.\
+\- Tanggal keluar.\
+\- Jam keluar.\
+\- Tanggal kembali.\
+\- Jam kembali.\
+\- Alasan izin.\
+\- Penanggung jawab.\
+\- Petugas pemberi izin.\
+\- Status.\
+\
+Status:\
+\- Menunggu.\
+\- Disetujui.\
+\- Ditolak.\
+\- Sudah kembali.\
+\- Terlambat kembali.\
+\
+Sediakan riwayat dan laporan perizinan.\
+\
+Wali santri dapat mengajukan izin melalui akun masing-masing jika diaktifkan oleh Admin.\
+\
+\---\
+\
+\# I. MODUL KEDISIPLINAN DAN PEMBINAAN\
+\
+Buat pencatatan pembinaan santri.\
+\
+Data:\
+\- Nama santri.\
+\- Jenis pelanggaran.\
+\- Tingkat pelanggaran.\
+\- Tanggal kejadian.\
+\- Kronologi.\
+\- Tindakan pembinaan.\
+\- Petugas.\
+\- Tindak lanjut.\
+\- Status penyelesaian.\
+\
+Sediakan riwayat pembinaan dan laporan.\
+\
+Data pembinaan bersifat terbatas dan hanya dapat dilihat oleh pihak yang berwenang.\
+\
+\---\
+\
+\# J. MODUL KAJIAN KITAB KUNING\
+\
+Ganti seluruh sistem Tahfidz dengan sistem \*\*Kajian Kitab Kuning\*\*.\
+\
+Jangan menggunakan menu Tahfidz Al-Qur'an sebagai modul utama.\
+\
+Buat fitur:\
+\
+\*\*1. Data Kitab\*\*\
+\- Nama kitab.\
+\- Nama pengarang.\
+\- Bidang kajian.\
+\- Tingkatan.\
+\- Ustaz pengampu.\
+\- Kelompok kajian.\
+\- Jadwal.\
+\- Status.\
+\
+Kategori:\
+\- Fiqih.\
+\- Nahwu.\
+\- Sharaf.\
+\- Akhlak.\
+\- Tauhid.\
+\- Tafsir.\
+\- Hadis.\
+\- Tasawuf.\
+\- Ushul Fiqih.\
+\- Balaghah.\
+\- Bidang lainnya.\
+\
+\*\*2. Materi Kajian\*\*\
+\- Judul kitab.\
+\- Bab.\
+\- Judul materi.\
+\- Halaman.\
+\- Bait atau bagian kitab.\
+\- Tanggal kajian.\
+\- Ustaz.\
+\- Ringkasan materi.\
+\- Catatan.\
+\- Progres pembelajaran.\
+\
+\*\*3. Hafalan Kitab Kuning\*\*\
+\- Nama santri.\
+\- NIS.\
+\- Nama kitab.\
+\- Bab atau bagian yang dihafalkan.\
+\- Target hafalan.\
+\- Hasil hafalan.\
+\- Tanggal setoran.\
+\- Ustaz pemeriksa.\
+\- Nilai.\
+\- Kesalahan.\
+\- Koreksi.\
+\- Catatan.\
+\
+Status:\
+\- Belum disetorkan.\
+\- Sedang menghafal.\
+\- Sudah disetorkan.\
+\- Lancar.\
+\- Perlu pengulangan.\
+\
+\*\*4. Penilaian\*\*\
+\- Kelancaran.\
+\- Ketepatan bacaan.\
+\- Ketepatan matan.\
+\- Pemahaman.\
+\- Kemampuan menjelaskan.\
+\- Nilai.\
+\- Predikat.\
+\- Catatan ustaz.\
+\
+\*\*5. Laporan\*\*\
+\- Laporan kajian per kitab.\
+\- Laporan materi.\
+\- Laporan hafalan.\
+\- Laporan setoran.\
+\- Laporan perkembangan santri.\
+\- Laporan bulanan dan tahunan.\
+\
+Wali santri hanya dapat melihat perkembangan anaknya sendiri.\
+\
+\---\
+\
+\# K. MODUL KEUANGAN PESANTREN\
+\
+Buat sistem keuangan terintegrasi.\
+\
+Dashboard keuangan:\
+\- Total pemasukan.\
+\- Total pengeluaran.\
+\- Saldo kas.\
+\- Total tagihan santri.\
+\- Total pembayaran.\
+\- Total tunggakan.\
+\- Grafik pemasukan dan pengeluaran.\
+\- Transaksi terbaru.\
+\
+\*\*1. Pemasukan\*\*\
+\
+Kategori:\
+\- SPP.\
+\- Pendaftaran.\
+\- Pendidikan.\
+\- Infak.\
+\- Sedekah.\
+\- Wakaf.\
+\- Bantuan.\
+\- Usaha pesantren.\
+\- Pemasukan lainnya.\
+\
+\*\*2. Pengeluaran\*\*\
+\
+Kategori:\
+\- Konsumsi.\
+\- Dapur.\
+\- Listrik.\
+\- Air.\
+\- Honorarium.\
+\- Pendidikan.\
+\- Pembangunan.\
+\- Pemeliharaan.\
+\- Kesehatan.\
+\- Transportasi.\
+\- Operasional.\
+\- Pengeluaran lainnya.\
+\
+\*\*3. Buku Kas Umum\*\*\
+\
+Kolom:\
+\- Tanggal.\
+\- Nomor transaksi.\
+\- Keterangan.\
+\- Pemasukan.\
+\- Pengeluaran.\
+\- Saldo.\
+\
+Rumus:\
+\
+Saldo akhir = Saldo awal + Pemasukan - Pengeluaran.\
+\
+\*\*4. Tagihan Santri\*\*\
+\
+\- Tagihan bulanan.\
+\- Pembayaran SPP.\
+\- Pembayaran pendaftaran.\
+\- Pembayaran pendidikan.\
+\- Pembayaran lainnya.\
+\- Pembayaran sebagian.\
+\- Pelunasan.\
+\- Riwayat tagihan.\
+\- Status pembayaran.\
+\- Cetak kuitansi.\
+\
+Sediakan pembuatan tagihan massal untuk santri aktif.\
+\
+\*\*5. Akuntansi\*\*\
+\
+Sediakan:\
+\- Daftar akun.\
+\- Jurnal umum.\
+\- Buku besar.\
+\- Neraca saldo.\
+\- Laporan posisi keuangan.\
+\- Laporan aktivitas.\
+\- Laporan perubahan aset neto.\
+\- Daftar aset.\
+\- Daftar kewajiban.\
+\- Audit transaksi.\
+\
+Pastikan sistem debit dan kredit seimbang.\
+\
+Hindari penghitungan ganda antara pembayaran santri dan penerimaan kas.\
+\
+\---\
+\
+\# L. MODUL PENERIMAAN ZAKAT\
+\
+Buat menu khusus \*\*Zakat\*\*.\
+\
+Pisahkan pembukuan zakat dari dana operasional pesantren dan dana lainnya.\
+\
+\*\*1. Jenis Zakat\*\*\
+\
+Zakat Maal:\
+\- Zakat emas.\
+\- Zakat perak.\
+\- Zakat uang dan tabungan.\
+\- Zakat perdagangan.\
+\- Zakat pertanian.\
+\- Zakat peternakan.\
+\- Zakat penghasilan/profesi.\
+\- Zakat investasi.\
+\- Zakat maal lainnya.\
+\
+Zakat lainnya:\
+\- Zakat fitrah.\
+\- Fidyah sebagai kategori dana tersendiri.\
+\- Penerimaan lain yang dikategorikan sesuai ketentuan syariah.\
+\
+\*\*2. Penerimaan Zakat\*\*\
+\
+Data:\
+\- Nomor transaksi.\
+\- Nama muzaki.\
+\- Nomor HP.\
+\- Alamat.\
+\- Jenis zakat.\
+\- Tahun/periode.\
+\- Bentuk pembayaran uang atau barang.\
+\- Nominal atau jumlah barang.\
+\- Satuan.\
+\- Tanggal penerimaan.\
+\- Metode pembayaran.\
+\- Petugas penerima.\
+\- Bukti transaksi.\
+\- Catatan.\
+\
+Sediakan kuitansi penerimaan zakat.\
+\
+\*\*3. Data Mustahik\*\*\
+\
+Catat delapan golongan asnaf:\
+1\. Fakir.\
+2\. Miskin.\
+3\. Amil.\
+4\. Mualaf.\
+5\. Riqab.\
+6\. Gharimin.\
+7\. Fisabilillah.\
+8\. Ibnu Sabil.\
+\
+Data mustahik:\
+\- Nama.\
+\- Alamat.\
+\- Nomor HP.\
+\- Kategori asnaf.\
+\- Kondisi.\
+\- Tanggal pendataan.\
+\- Petugas pendata.\
+\- Status kelayakan.\
+\- Dokumen pendukung.\
+\
+\*\*4. Penyaluran Zakat\*\*\
+\
+Catat:\
+\- Nomor penyaluran.\
+\- Tanggal.\
+\- Nama penerima.\
+\- Kategori asnaf.\
+\- Jenis zakat.\
+\- Nominal atau barang.\
+\- Tujuan.\
+\- Petugas penyalur.\
+\- Bukti penyaluran.\
+\- Status.\
+\
+\*\*5. Laporan Zakat\*\*\
+\
+\- Penerimaan zakat maal.\
+\- Penerimaan zakat fitrah.\
+\- Penerimaan fidyah.\
+\- Penyaluran zakat.\
+\- Saldo zakat.\
+\- Data muzaki.\
+\- Data mustahik.\
+\- Laporan bulanan dan tahunan.\
+\
+\---\
+\
+\# M. MODUL PENERIMAAN SHODAQOH\
+\
+Buat menu khusus \*\*Shodaqoh\*\*.\
+\
+Kategori:\
+\- Shodaqoh umum.\
+\- Shodaqoh Jumat.\
+\- Shodaqoh pendidikan santri.\
+\- Shodaqoh konsumsi santri.\
+\- Shodaqoh kegiatan keagamaan.\
+\- Shodaqoh sosial.\
+\- Shodaqoh kemanusiaan.\
+\- Shodaqoh khusus.\
+\- Shodaqoh lainnya.\
+\
+Data penerimaan:\
+\- Nomor transaksi.\
+\- Nama donatur.\
+\- Nomor HP.\
+\- Alamat opsional.\
+\- Donatur anonim diperbolehkan.\
+\- Kategori shodaqoh.\
+\- Nominal atau barang.\
+\- Tanggal penerimaan.\
+\- Metode pembayaran.\
+\- Petugas penerima.\
+\- Peruntukan donasi.\
+\- Bukti transaksi.\
+\- Keterangan.\
+\
+Sediakan:\
+\- Riwayat donatur.\
+\- Kuitansi.\
+\- Laporan penerimaan.\
+\- Laporan penyaluran.\
+\- Saldo dana shodaqoh.\
+\- Laporan bulanan dan tahunan.\
+\
+Dana shodaqoh harus dicatat terpisah dari zakat dan dana operasional.\
+\
+\---\
+\
+\# N. MODUL DANA PEMBANGUNAN PESANTREN\
+\
+Buat menu khusus \*\*Dana Pembangunan\*\*.\
+\
+Tujuan: menerima dan mengelola dana donasi pembangunan Pondok Pesantren Riyadlul Muttaqien.\
+\
+\*\*1. Dashboard Pembangunan\*\*\
+\
+Tampilkan:\
+\- Target dana pembangunan.\
+\- Total dana terkumpul.\
+\- Total dana digunakan.\
+\- Saldo dana.\
+\- Sisa target.\
+\- Persentase pencapaian.\
+\- Jumlah donatur.\
+\- Grafik penerimaan.\
+\- Grafik penggunaan.\
+\- Riwayat transaksi.\
+\
+\*\*2. Penerimaan Donasi\*\*\
+\
+Data:\
+\- Nomor transaksi.\
+\- Nama donatur.\
+\- Nomor HP/WhatsApp.\
+\- Alamat opsional.\
+\- Jenis donatur.\
+\- Tanggal penerimaan.\
+\- Nominal.\
+\- Metode pembayaran.\
+\- Program pembangunan.\
+\- Peruntukan dana.\
+\- Petugas penerima.\
+\- Bukti transfer.\
+\- Keterangan.\
+\
+Jenis donatur:\
+\- Individu.\
+\- Keluarga.\
+\- Alumni.\
+\- Lembaga.\
+\- Organisasi.\
+\- Perusahaan.\
+\- Anonim.\
+\
+\*\*3. Program Pembangunan\*\*\
+\
+Kategori:\
+\- Asrama santri.\
+\- Ruang kelas.\
+\- Masjid/mushola.\
+\- Kamar mandi dan WC.\
+\- Dapur.\
+\- Perpustakaan.\
+\- Kantor pesantren.\
+\- Aula.\
+\- Renovasi.\
+\- Sarana dan prasarana.\
+\- Pembelian tanah.\
+\- Program lainnya.\
+\
+Setiap program memiliki:\
+\- Nama program.\
+\- Deskripsi.\
+\- Target anggaran.\
+\- Dana terkumpul.\
+\- Dana digunakan.\
+\- Sisa dana.\
+\- Tanggal mulai.\
+\- Target selesai.\
+\- Status.\
+\- Foto dokumentasi.\
+\
+\*\*4. Pengeluaran Pembangunan\*\*\
+\
+Data:\
+\- Nomor transaksi.\
+\- Tanggal.\
+\- Program pembangunan.\
+\- Kategori pengeluaran.\
+\- Uraian.\
+\- Nama toko/vendor.\
+\- Nominal.\
+\- Metode pembayaran.\
+\- Petugas.\
+\- Bukti pembayaran.\
+\- Foto dokumentasi.\
+\- Persetujuan pimpinan.\
+\- Catatan.\
+\
+Kategori:\
+\- Material bangunan.\
+\- Upah pekerja.\
+\- Jasa tukang.\
+\- Pembelian tanah.\
+\- Sewa alat.\
+\- Transportasi.\
+\- Instalasi listrik.\
+\- Instalasi air.\
+\- Peralatan.\
+\- Perizinan.\
+\- Lainnya.\
+\
+\*\*5. Target dan Progres\*\*\
+\
+Sistem menghitung otomatis:\
+\
+Saldo dana = Total penerimaan - Total pengeluaran.\
+\
+Pencapaian target = Total penerimaan / Target anggaran × 100%.\
+\
+Tampilkan grafik progres pembangunan dan dokumentasi foto.\
+\
+\*\*6. Laporan\*\*\
+\
+\- Penerimaan dana pembangunan.\
+\- Daftar donatur.\
+\- Penggunaan dana.\
+\- Saldo pembangunan.\
+\- Laporan per program.\
+\- Target dan realisasi.\
+\- Laporan bulanan dan tahunan.\
+\- Dokumentasi pembangunan.\
+\
+Sediakan laporan transparansi yang dapat dibagikan kepada donatur tanpa membuka data pribadi donatur lainnya.\
+\
+\*\*7. Kuitansi\*\*\
+\
+Kuitansi memuat:\
+\- Logo pesantren.\
+\- Nama lembaga.\
+\- Nomor kuitansi.\
+\- Nama donatur.\
+\- Tanggal.\
+\- Nominal angka.\
+\- Nominal terbilang.\
+\- Tujuan donasi.\
+\- Metode pembayaran.\
+\- Nama petugas.\
+\- Pengesahan.\
+\
+Sediakan cetak PDF dan fitur berbagi melalui WhatsApp.\
+\
+\*\*8. Ketentuan Dana\*\*\
+\
+Dana pembangunan harus menjadi dana terikat sesuai peruntukan donatur.\
+\
+Jangan mencampurkan dana pembangunan dengan:\
+\- Dana operasional.\
+\- Dana zakat.\
+\- Dana shodaqoh yang memiliki peruntukan berbeda.\
+\
+Dana khusus program A tidak boleh digunakan otomatis untuk program B.\
+\
+Setiap perubahan peruntukan wajib melalui persetujuan dan pencatatan.\
+\
+\---\
+\
+\# O. SISTEM PEMISAHAN DANA DAN KEUANGAN\
+\
+Ini merupakan ketentuan wajib.\
+\
+Sistem harus membedakan:\
+1\. Dana operasional pesantren.\
+2\. Dana zakat.\
+3\. Dana shodaqoh.\
+4\. Dana pembangunan.\
+5\. Dana wakaf jika dikelola secara khusus.\
+6\. Dana lainnya sesuai kebijakan pesantren.\
+\
+Setiap dana mempunyai:\
+\- Penerimaan.\
+\- Pengeluaran atau penyaluran.\
+\- Saldo.\
+\- Laporan.\
+\- Riwayat transaksi.\
+\- Audit.\
+\
+Jangan menghitung satu transaksi dua kali pada laporan keuangan.\
+\
+Setiap transaksi memiliki nomor unik.\
+\
+Koreksi dilakukan melalui mekanisme pembatalan atau jurnal koreksi, bukan penghapusan sembarangan.\
+\
+\---\
+\
+\# P. MODUL JADWAL SHOLAT PERSONAL BERDASARKAN LOKASI PENGGUNA\
+\
+Buat modul \*\*Jadwal Sholat Personal\*\*.\
+\
+Ketentuan paling penting:\
+\
+\*\*Jadwal sholat harus mengikuti wilayah masing-masing pengguna aplikasi MY RIMUT, bukan hanya wilayah pesantren.\*\*\
+\
+Contoh:\
+\- Pengguna yang berada di Sumedang mendapatkan jadwal sholat Sumedang.\
+\- Pengguna yang berada di Bandung mendapatkan jadwal sholat Bandung.\
+\- Pengguna yang berada di Jakarta mendapatkan jadwal sholat Jakarta.\
+\- Pengguna yang berada di wilayah lain mendapatkan jadwal sesuai wilayahnya.\
+\
+Berlaku untuk Admin, Pimpinan, Ustaz, Bendahara, dan Wali Santri.\
+\
+\*\*1. Deteksi Lokasi\*\*\
+\
+Saat pertama kali membuka fitur jadwal sholat:\
+\- Minta izin lokasi perangkat.\
+\- Gunakan GPS atau layanan lokasi perangkat.\
+\- Ambil koordinat pengguna.\
+\- Tentukan kota/kabupaten, provinsi, dan zona waktu.\
+\- Hitung jadwal berdasarkan koordinat tersebut.\
+\
+Jangan menjadikan lokasi pesantren sebagai lokasi semua pengguna.\
+\
+\*\*2. Pilihan Lokasi\*\*\
+\
+Sediakan tiga mode:\
+\
+A. Lokasi Otomatis:\
+\- Menggunakan GPS perangkat.\
+\- Jadwal mengikuti lokasi perangkat pengguna.\
+\
+B. Lokasi Manual:\
+\- Pengguna memilih provinsi.\
+\- Memilih kabupaten/kota.\
+\- Memilih kecamatan jika tersedia.\
+\
+C. Lokasi Tersimpan:\
+\- Menggunakan lokasi terakhir yang dipilih.\
+\
+Jika GPS ditolak atau tidak tersedia, pengguna tetap bisa menggunakan jadwal melalui pilihan manual.\
+\
+\*\*3. Jadwal Sholat\*\*\
+\
+Tampilkan:\
+\- Subuh.\
+\- Terbit matahari.\
+\- Dzuhur.\
+\- Ashar.\
+\- Maghrib.\
+\- Isya.\
+\
+Tampilkan pula:\
+\- Nama wilayah pengguna.\
+\- Tanggal Masehi.\
+\- Tanggal Hijriah.\
+\- Waktu sekarang.\
+\- Waktu sholat berikutnya.\
+\- Hitung mundur.\
+\- Jadwal harian.\
+\- Jadwal mingguan.\
+\- Jadwal bulanan.\
+\
+\*\*4. Metode Perhitungan\*\*\
+\
+Sediakan pengaturan:\
+\- Metode perhitungan jadwal sholat.\
+\- Mazhab Ashar.\
+\- Zona waktu.\
+\- Koreksi waktu per sholat.\
+\- Sumber data jadwal.\
+\
+Gunakan sumber perhitungan atau penyedia jadwal yang tepercaya.\
+\
+Sediakan pengaturan agar Admin dapat menetapkan standar perhitungan yang direkomendasikan, tetapi pengguna tetap mendapatkan jadwal sesuai lokasi masing-masing.\
+\
+\*\*5. Pembaruan Lokasi\*\*\
+\
+\- Pengguna dapat menekan tombol Perbarui Lokasi.\
+\- Sistem memperbarui jadwal jika lokasi berubah.\
+\- Simpan lokasi terakhir.\
+\- Hindari permintaan GPS terus-menerus.\
+\- Jika offline, tampilkan jadwal tersimpan dengan keterangan waktu pembaruan.\
+\- Zona waktu mengikuti wilayah pengguna.\
+\
+\---\
+\
+\# Q. MODUL ALARM ADZAN DAN PENGINGAT SHOLAT\
+\
+Buat fitur pengingat sholat dengan suara adzan.\
+\
+\*\*1. Fitur Alarm\*\*\
+\
+\- Alarm Subuh.\
+\- Alarm Dzuhur.\
+\- Alarm Ashar.\
+\- Alarm Maghrib.\
+\- Alarm Isya.\
+\- Notifikasi sebelum waktu sholat.\
+\- Notifikasi tepat waktu sholat.\
+\- Pilihan suara adzan.\
+\- Pilihan suara pengingat biasa.\
+\- Tombol aktif/nonaktif.\
+\- Pengaturan pengingat 5, 10, atau 15 menit sebelum adzan.\
+\- Pengaturan suara melalui perangkat.\
+\- Mode senyap.\
+\
+\*\*2. Alarm Personal\*\*\
+\
+Alarm harus menggunakan jadwal sholat lokasi masing-masing pengguna.\
+\
+Pengguna A di Sumedang tidak boleh menggunakan jadwal pengguna B di Bandung.\
+\
+Setiap pengguna mempunyai pengaturan alarm sendiri.\
+\
+\*\*3. Android\*\*\
+\
+Gunakan:\
+\- Capacitor Local Notifications.\
+\- Plugin yang sesuai untuk audio.\
+\- Penjadwalan notifikasi lokal.\
+\- Mekanisme penjadwalan ulang setelah perubahan lokasi atau jadwal.\
+\- Izin notifikasi sesuai kebijakan Android.\
+\- Pengaturan baterai dan pembatasan proses latar belakang.\
+\
+\*\*4. PWA\*\*\
+\
+Gunakan:\
+\- Browser Notification API.\
+\- Service Worker.\
+\- Web Push jika tersedia.\
+\- Pengaturan izin pengguna.\
+\
+Jelaskan batasan teknis PWA. Jangan menjanjikan alarm audio pasti berjalan tepat waktu ketika browser ditutup atau sistem membatasi proses latar belakang.\
+\
+\*\*5. Pengaturan Audio\*\*\
+\
+\- Sediakan file audio adzan yang legal digunakan.\
+\- Sediakan tombol uji suara.\
+\- Jangan memutar suara otomatis tanpa persetujuan.\
+\- Sediakan pilihan suara pengingat.\
+\- Volume dikendalikan melalui perangkat dan pengaturan aplikasi yang didukung.\
+\
+\---\
+\
+\# R. MODUL QUOTES ISLAMI HARIAN\
+\
+Buat halaman \*\*Quotes Islami Hari Ini\*\*.\
+\
+Konten:\
+\- Nasihat ulama.\
+\- Hikmah Al-Qur'an.\
+\- Hadis.\
+\- Motivasi menuntut ilmu.\
+\- Akhlak santri.\
+\- Adab kepada orang tua.\
+\- Adab kepada guru.\
+\- Kesabaran.\
+\- Keikhlasan.\
+\- Keutamaan ibadah.\
+\- Pendidikan keluarga.\
+\- Motivasi kehidupan.\
+\
+Setiap konten memuat:\
+\- Judul.\
+\- Kutipan.\
+\- Penulis atau sumber.\
+\- Referensi ayat atau hadis jika ada.\
+\- Penjelasan singkat.\
+\- Tanggal.\
+\- Gambar ilustrasi opsional.\
+\
+Fitur:\
+\- Quotes berganti setiap hari.\
+\- Arsip quotes.\
+\- Favorit.\
+\- Bagikan melalui WhatsApp.\
+\- Admin dapat menambah, mengedit, menjadwalkan, dan menerbitkan quotes.\
+\
+Jangan membuat hadis palsu atau mengatasnamakan ulama tanpa sumber yang dapat dipertanggungjawabkan.\
+\
+\---\
+\
+\# S. MODUL CERAMAH DAN ARTIKEL MINI HARIAN/MINGGUAN\
+\
+Buat menu \*\*Kajian Islami\*\* yang dapat dibaca oleh wali santri.\
+\
+Kategori:\
+\- Aqidah.\
+\- Fiqih.\
+\- Akhlak.\
+\- Tasawuf.\
+\- Pendidikan Islam.\
+\- Adab orang tua kepada anak.\
+\- Adab anak kepada orang tua.\
+\- Pendidikan karakter santri.\
+\- Kehidupan rumah tangga.\
+\- Keutamaan ilmu.\
+\- Motivasi ibadah.\
+\- Sejarah Islam.\
+\- Hikmah kitab kuning.\
+\- Nasihat ulama Ahlussunnah wal Jamaah.\
+\
+\*\*1. Artikel Mini\*\*\
+\
+Setiap artikel berisi:\
+\- Judul.\
+\- Gambar sampul.\
+\- Isi artikel.\
+\- Nama penulis.\
+\- Referensi.\
+\- Kategori.\
+\- Tanggal publikasi.\
+\- Estimasi waktu membaca.\
+\- Status draft, terjadwal, atau diterbitkan.\
+\
+Panjang artikel sekitar 300–700 kata.\
+\
+Gunakan bahasa yang santun, mudah dipahami, edukatif, dan sesuai nilai-nilai Islam.\
+\
+\*\*2. Ceramah Audio dan Video\*\*\
+\
+Fitur:\
+\- Unggah audio.\
+\- Unggah video.\
+\- Judul ceramah.\
+\- Nama penceramah.\
+\- Tema.\
+\- Deskripsi.\
+\- Tanggal publikasi.\
+\- Durasi.\
+\- Referensi.\
+\- Kategori.\
+\
+Pengguna dapat memutar konten selama tersedia koneksi internet.\
+\
+\*\*3. Hak Akses Wali Santri\*\*\
+\
+Wali santri dapat:\
+\- Membaca quotes.\
+\- Membaca artikel harian.\
+\- Membaca artikel mingguan.\
+\- Membaca arsip kajian.\
+\- Mendengarkan ceramah.\
+\- Menonton video.\
+\- Menyimpan favorit.\
+\- Membagikan artikel melalui WhatsApp.\
+\
+\*\*4. Notifikasi\*\*\
+\
+Sediakan notifikasi:\
+\- Quotes terbaru.\
+\- Artikel harian.\
+\- Artikel mingguan.\
+\- Ceramah baru.\
+\- Pengumuman keagamaan.\
+\- Pengingat sholat.\
+\
+Pengguna dapat memilih notifikasi yang ingin diterima.\
+\
+\---\
+\
+\# T. MODUL KEGIATAN PESANTREN\
+\
+Buat manajemen kegiatan.\
+\
+Data:\
+\- Nama kegiatan.\
+\- Tanggal.\
+\- Waktu.\
+\- Lokasi.\
+\- Penanggung jawab.\
+\- Deskripsi.\
+\- Peserta.\
+\- Foto.\
+\- Status.\
+\
+Sediakan:\
+\- Kalender kegiatan.\
+\- Daftar kegiatan.\
+\- Riwayat.\
+\- Pengumuman kegiatan.\
+\- Dokumentasi.\
+\
+\---\
+\
+\# U. MODUL PENGUMUMAN\
+\
+Buat fitur pengumuman.\
+\
+Data:\
+\- Judul.\
+\- Isi.\
+\- Tanggal.\
+\- Pembuat.\
+\- Lampiran.\
+\- Target penerima.\
+\- Status.\
+\
+Target:\
+\- Semua pengguna.\
+\- Ustaz.\
+\- Wali santri.\
+\- Kelompok tertentu.\
+\- Santri tertentu.\
+\
+Sediakan notifikasi pengumuman.\
+\
+\---\
+\
+\# V. MANAJEMEN PENGGUNA\
+\
+Fitur:\
+\- Tambah akun.\
+\- Edit akun.\
+\- Nonaktifkan akun.\
+\- Pengaturan role.\
+\- Hubungkan akun dengan data ustaz.\
+\- Hubungkan akun dengan wali santri.\
+\- Reset password.\
+\- Profil.\
+\- Riwayat login.\
+\- Audit aktivitas.\
+\
+Pastikan keamanan password dan token autentikasi.\
+\
+\---\
+\
+\# W. DATABASE SUPABASE\
+\
+Buat struktur PostgreSQL yang rapi, terhubung, dan terdokumentasi.\
+\
+Tabel utama:\
+\
+\*\*Pengguna dan pendidikan\*\*\
+\- \`profiles\`\
+\- \`roles\`\
+\- \`santri\`\
+\- \`wali_santri\`\
+\- \`ustaz\`\
+\- \`kelas\`\
+\- \`kelompok_kajian\`\
+\- \`absensi\`\
+\- \`perizinan\`\
+\- \`pembinaan\`\
+\
+\*\*Kitab kuning\*\*\
+\- \`kitab\`\
+\- \`materi_kajian\`\
+\- \`peserta_kajian\`\
+\- \`hafalan_kitab\`\
+\- \`setoran_hafalan\`\
+\- \`penilaian_hafalan\`\
+\
+\*\*Keuangan\*\*\
+\- \`finance_categories\`\
+\- \`finance_accounts\`\
+\- \`finance_transactions\`\
+\- \`student_bills\`\
+\- \`student_payments\`\
+\- \`payment_receipts\`\
+\- \`financial_periods\`\
+\- \`assets\`\
+\- \`liabilities\`\
+\- \`journal_entries\`\
+\- \`journal_entry_lines\`\
+\
+\*\*Zakat dan shodaqoh\*\*\
+\- \`muzaki\`\
+\- \`donatur\`\
+\- \`zakat_categories\`\
+\- \`zakat_receipts\`\
+\- \`shodaqoh_categories\`\
+\- \`shodaqoh_receipts\`\
+\- \`mustahik\`\
+\- \`zakat_distributions\`\
+\- \`shodaqoh_distributions\`\
+\- \`zakat_distribution_details\`\
+\- \`shodaqoh_distribution_details\`\
+\- \`zakat_funds\`\
+\- \`shodaqoh_funds\`\
+\
+\*\*Pembangunan\*\*\
+\- \`development_projects\`\
+\- \`development_targets\`\
+\- \`development_donors\`\
+\- \`development_donations\`\
+\- \`development_expenses\`\
+\- \`development_expense_categories\`\
+\- \`development_documents\`\
+\- \`development_progress\`\
+\- \`development_approvals\`\
+\- \`development_audit_logs\`\
+\
+\*\*Jadwal sholat dan konten\*\*\
+\- \`prayer_settings\`\
+\- \`prayer_schedules\`\
+\- \`prayer_notifications\`\
+\- \`daily_quotes\`\
+\- \`islamic_articles\`\
+\- \`islamic_article_categories\`\
+\- \`islamic_media\`\
+\- \`islamic_content_favorites\`\
+\- \`islamic_content_views\`\
+\- \`content_schedules\`\
+\- \`user_notification_preferences\`\
+\
+\*\*Kegiatan dan sistem\*\*\
+\- \`kegiatan\`\
+\- \`pengumuman\`\
+\- \`audit_logs\`\
+\- \`financial_audit_logs\`\
+\
+Tambahkan primary key, foreign key, unique constraints, indeks, timestamps, validasi, dan relasi yang benar.\
+\
+Gunakan migration SQL dan seed data yang aman.\
+\
+Buat ERD database.\
+\
+\*\*Tambahkan struktur khusus jadwal sholat personal:\*\*\
+\
+Tabel \`prayer_settings\` minimal memiliki:\
+\- \`id\`\
+\- \`user_id\`\
+\- \`location_mode\`\
+\- \`latitude\`\
+\- \`longitude\`\
+\- \`province\`\
+\- \`city\`\
+\- \`district\`\
+\- \`timezone\`\
+\- \`calculation_method\`\
+\- \`asr_method\`\
+\- \`time_adjustments\`\
+\- \`alarm_enabled\`\
+\- \`adhan_audio\`\
+\- \`reminder_minutes\`\
+\- \`created_at\`\
+\- \`updated_at\`\
+\
+Setiap pengguna hanya boleh membaca dan mengubah pengaturan jadwal sholat miliknya sendiri.\
+\
+Jadwal yang disimpan dan notifikasi yang dibuat harus terkait dengan pengguna serta lokasi yang sesuai.\
+\
+Terapkan RLS untuk semua tabel yang menyimpan data sensitif.\
+\
+\---\
+\
+\# X. LAPORAN DAN CETAK DOKUMEN\
+\
+Semua modul yang relevan harus memiliki laporan.\
+\
+Format:\
+\- PDF.\
+\- Excel XLSX.\
+\- CSV.\
+\- Print langsung.\
+\
+Dokumen menggunakan:\
+\- Identitas Pondok Pesantren Riyadlul Muttaqien.\
+\- Logo.\
+\- Judul laporan.\
+\- Periode.\
+\- Tanggal cetak.\
+\- Nama petugas.\
+\- Ruang tanda tangan bendahara.\
+\- Ruang tanda tangan pimpinan.\
+\
+Buat tampilan dokumen profesional dan siap dicetak.\
+\
+\---\
+\
+\# Y. DESAIN ANTARMUKA DAN PENGALAMAN PENGGUNA\
+\
+Buat tampilan modern, profesional, dan mudah digunakan.\
+\
+Menu utama:\
+1\. Dashboard.\
+2\. Data Santri.\
+3\. Data Ustaz.\
+4\. Absensi.\
+5\. Perizinan.\
+6\. Pembinaan.\
+7\. Kajian Kitab Kuning.\
+8\. Keuangan.\
+9\. Zakat.\
+10\. Shodaqoh.\
+11\. Dana Pembangunan.\
+12\. Jadwal Sholat.\
+13\. Quotes Islami.\
+14\. Kajian Islami.\
+15\. Kegiatan.\
+16\. Pengumuman.\
+17\. Pengguna.\
+18\. Pengaturan.\
+\
+Gunakan sidebar yang dapat dibuka dan ditutup.\
+\
+Untuk HP gunakan bottom navigation atau menu yang nyaman digunakan.\
+\
+Sediakan pencarian global jika memungkinkan.\
+\
+Pastikan seluruh halaman:\
+\- Responsif.\
+\- Tidak bertumpuk.\
+\- Memiliki loading state.\
+\- Memiliki error state.\
+\- Memiliki empty state.\
+\- Memiliki konfirmasi tindakan penting.\
+\- Memiliki notifikasi keberhasilan dan kegagalan.\
+\- Memiliki navigasi yang jelas.\
+\
+\---\
+\
+\# Z. KEAMANAN DAN AUDIT\
+\
+Wajib diterapkan:\
+\- Supabase Authentication.\
+\- Role Based Access Control.\
+\- Row Level Security.\
+\- Validasi frontend dan backend.\
+\- Proteksi data pribadi.\
+\- Proteksi transaksi keuangan.\
+\- Audit log.\
+\- Pencegahan transaksi ganda.\
+\- Pembatasan akses dokumen.\
+\- Validasi file upload.\
+\- Backup database.\
+\- Penanganan kesalahan.\
+\
+Jangan menggunakan data contoh sebagai data produksi tanpa penjelasan.\
+\
+Jangan menyimpan rahasia di kode frontend.\
+\
+Jangan mengizinkan penghapusan transaksi keuangan tanpa jejak audit.\
+\
+\---\
+\
+\# AA. PWA DAN APLIKASI ANDROID\
+\
+Bangun aplikasi agar bisa digunakan di HP dan komputer.\
+\
+\*\*PWA:\*\*\
+\- Installable.\
+\- Responsive.\
+\- Manifest.\
+\- Service Worker.\
+\- Icon.\
+\- Splash screen.\
+\- Offline fallback.\
+\- Cache yang aman.\
+\- Sinkronisasi data yang benar.\
+\
+\*\*Android:\*\*\
+\- Gunakan Capacitor.\
+\- Application ID: \`id.riyadlulmuttaqien.myrimut\`.\
+\- App Name: MY RIMUT.\
+\- Buat icon aplikasi.\
+\- Buat splash screen.\
+\- Konfigurasi izin perangkat.\
+\- Konfigurasi notifikasi lokal.\
+\- Konfigurasi geolocation.\
+\
+Sediakan:\
+\- Debug APK.\
+\- Release APK apabila signing sudah dikonfigurasi.\
+\- AAB apabila diperlukan.\
+\
+Jangan mengarang keberhasilan build atau deployment. Pastikan proses build benar-benar dijalankan dan hasilnya diperiksa.\
+\
+\---\
+\
+\# AB. PENGUJIAN APLIKASI\
+\
+Lakukan pengujian menyeluruh:\
+\
+1\. Login dan logout.\
+2\. Hak akses setiap role.\
+3\. CRUD santri.\
+4\. CRUD ustaz.\
+5\. Absensi.\
+6\. Perizinan.\
+7\. Pembinaan.\
+8\. Kajian kitab kuning.\
+9\. Hafalan dan setoran.\
+10\. Penilaian.\
+11\. Tagihan santri.\
+12\. Pembayaran.\
+13\. Kuitansi.\
+14\. Buku kas.\
+15\. Jurnal akuntansi.\
+16\. Penerimaan zakat.\
+17\. Penyaluran zakat.\
+18\. Penerimaan shodaqoh.\
+19\. Penerimaan dana pembangunan.\
+20\. Pengeluaran pembangunan.\
+21\. Saldo dan laporan setiap jenis dana.\
+22\. Jadwal sholat berdasarkan lokasi pengguna.\
+23\. Perubahan lokasi pengguna.\
+24\. Alarm adzan.\
+25\. Notifikasi.\
+26\. Quotes Islami.\
+27\. Artikel mini.\
+28\. Audio dan video.\
+29\. Hak akses wali santri.\
+30\. Export PDF dan Excel.\
+31\. RLS Supabase.\
+32\. PWA.\
+33\. Android APK.\
+\
+Perbaiki error sebelum menyatakan aplikasi selesai.\
+\
+\---\
+\
+\# AC. STRUKTUR PROJECT\
+\
+Buat struktur project profesional seperti:\
+\
+\`my-rimut/\`\
+\
+\- \`src/\`\
+&#x20; \- \`assets/\`\
+&#x20; \- \`components/\`\
+&#x20; \- \`layouts/\`\
+&#x20; \- \`pages/\`\
+&#x20;   \- \`dashboard/\`\
+&#x20;   \- \`santri/\`\
+&#x20;   \- \`ustaz/\`\
+&#x20;   \- \`absensi/\`\
+&#x20;   \- \`perizinan/\`\
+&#x20;   \- \`pembinaan/\`\
+&#x20;   \- \`kajian-kitab/\`\
+&#x20;   \- \`keuangan/\`\
+&#x20;   \- \`zakat/\`\
+&#x20;   \- \`shodaqoh/\`\
+&#x20;   \- \`pembangunan/\`\
+&#x20;   \- \`jadwal-sholat/\`\
+&#x20;   \- \`quotes/\`\
+&#x20;   \- \`kajian-islami/\`\
+&#x20;   \- \`kegiatan/\`\
+&#x20;   \- \`pengumuman/\`\
+&#x20;   \- \`pengguna/\`\
+&#x20; \- \`hooks/\`\
+&#x20; \- \`services/\`\
+&#x20; \- \`lib/\`\
+&#x20; \- \`types/\`\
+&#x20; \- \`utils/\`\
+&#x20; \- \`routes/\`\
+\- \`supabase/\`\
+&#x20; \- \`migrations/\`\
+&#x20; \- \`seed.sql\`\
+\- \`android/\`\
+\- \`tests/\`\
+\- \`.env.example\`\
+\- \`package.json\`\
+\- \`README.md\`\
+\- \`capacitor.config.ts\`\
+\
+\---\
+\
+\# AD. TAHAPAN PENGERJAAN DI GOOGLE ANTIGRAVITY\
+\
+Kerjakan secara bertahap, tetapi tetap mengacu pada satu arsitektur dan satu database yang terintegrasi.\
+\
+\*\*Tahap 1: Fondasi\*\*\
+\- Buat project React TypeScript.\
+\- Konfigurasi Tailwind dan Shadcn/UI.\
+\- Konfigurasi Supabase.\
+\- Buat autentikasi.\
+\- Buat role dan hak akses.\
+\- Buat dashboard awal.\
+\- Buat layout responsif.\
+\
+\*\*Tahap 2: Manajemen Pesantren\*\*\
+\- Data santri.\
+\- Data ustaz.\
+\- Absensi.\
+\- Perizinan.\
+\- Pembinaan.\
+\- Kajian kitab kuning.\
+\
+\*\*Tahap 3: Keuangan\*\*\
+\- Keuangan umum.\
+\- Tagihan.\
+\- Pembayaran.\
+\- Kuitansi.\
+\- Akuntansi.\
+\- Laporan.\
+\
+\*\*Tahap 4: Dana Sosial dan Pembangunan\*\*\
+\- Zakat.\
+\- Shodaqoh.\
+\- Dana pembangunan.\
+\- Penyaluran.\
+\- Pengeluaran.\
+\- Laporan transparansi.\
+\
+\*\*Tahap 5: Fitur Ibadah dan Dakwah\*\*\
+\- Jadwal sholat personal.\
+\- Deteksi lokasi.\
+\- Alarm adzan.\
+\- Notifikasi.\
+\- Quotes harian.\
+\- Artikel mini.\
+\- Ceramah audio dan video.\
+\
+\*\*Tahap 6: Kegiatan dan Komunikasi\*\*\
+\- Kegiatan.\
+\- Pengumuman.\
+\- Notifikasi wali santri.\
+\
+\*\*Tahap 7: Pengujian dan Deployment\*\*\
+\- Pengujian semua modul.\
+\- Pengujian keamanan.\
+\- Pengujian RLS.\
+\- Pengujian PWA.\
+\- Pengujian Android.\
+\- Perbaikan bug.\
+\- Deployment online.\
+\- Build APK.\
+\
+Jangan berhenti pada pembuatan halaman kosong. Setiap modul harus memiliki fungsi yang nyata.\
+\
+\---\
+\
+\# AE. HASIL AKHIR YANG HARUS DIHASILKAN\
+\
+Saya menginginkan hasil akhir berupa:\
+\
+1\. Source code lengkap MY RIMUT.\
+2\. Website aplikasi yang dapat diakses online.\
+3\. Database Supabase yang terhubung.\
+4\. Sistem login dan hak akses.\
+5\. Dashboard Admin.\
+6\. Dashboard Ustaz.\
+7\. Dashboard Bendahara.\
+8\. Dashboard Pimpinan.\
+9\. Dashboard Wali Santri.\
+10\. Manajemen data santri.\
+11\. Manajemen ustaz.\
+12\. Absensi dan perizinan.\
+13\. Pembinaan.\
+14\. Kajian kitab kuning.\
+15\. Hafalan dan setoran kitab.\
+16\. Sistem keuangan pesantren.\
+17\. Sistem zakat.\
+18\. Sistem shodaqoh.\
+19\. Sistem dana pembangunan.\
+20\. Jadwal sholat personal berdasarkan lokasi pengguna.\
+21\. Alarm pengingat sholat dengan suara adzan.\
+22\. Quotes Islami harian.\
+23\. Artikel mini harian dan mingguan.\
+24\. Ceramah audio dan video.\
+25\. Sistem kegiatan dan pengumuman.\
+26\. Laporan PDF, Excel, dan CSV.\
+27\. PWA.\
+28\. Android APK.\
+29\. Dokumentasi penggunaan.\
+30\. Dokumentasi database.\
+31\. Panduan deployment.\
+32\. Panduan backup dan restore.\
+33\. ZIP source code project.\
+\
+Buat README yang menjelaskan:\
+\- Instalasi.\
+\- Konfigurasi Supabase.\
+\- Pengaturan environment.\
+\- Migrasi database.\
+\- Pengaturan akun Admin.\
+\- Deployment website.\
+\- Build Android APK.\
+\- Backup dan restore.\
+\
+\---\
+\
+\# AF. INSTRUKSI PENTING KEPADA GOOGLE ANTIGRAVITY\
+\
+1\. Jangan hanya memberikan penjelasan atau contoh desain.\
+2\. Kerjakan langsung pada project dan file yang dibuat.\
+3\. Buat kode lengkap dan terstruktur.\
+4\. Pastikan seluruh tombol mempunyai fungsi.\
+5\. Pastikan seluruh form terhubung dengan database.\
+6\. Pastikan setiap role memiliki hak akses yang benar.\
+7\. Pastikan laporan mengambil data aktual dari database.\
+8\. Pastikan data keuangan tidak tercampur.\
+9\. Pastikan jadwal sholat mengikuti lokasi masing-masing pengguna.\
+10\. Pastikan pengaturan alarm setiap pengguna berdiri sendiri.\
+11\. Pastikan wali santri dapat membaca konten Islami.\
+12\. Pastikan seluruh modul saling terintegrasi.\
+13\. Jangan membuat fitur palsu yang hanya terlihat berfungsi.\
+14\. Jangan menggunakan kredensial atau data rahasia palsu.\
+15\. Jika membutuhkan konfigurasi Supabase, API, hosting, atau keystore, jelaskan secara spesifik informasi yang perlu saya isi.\
+16\. Jalankan aplikasi dan periksa error.\
+17\. Lakukan pengujian sebelum menyatakan pekerjaan selesai.\
+18\. Jika satu tahap selesai, lanjutkan tahap berikutnya tanpa menghilangkan fitur yang sudah dibuat.\
+19\. Jangan mengubah nama aplikasi dari MY RIMUT.\
+20\. Jangan mengubah Android Application ID \`id.riyadlulmuttaqien.myrimut\`.\
+\
+\*\*PRIORITAS UTAMA:\*\*\
+\
+Bangun MY RIMUT sebagai sistem manajemen pesantren terpadu yang benar-benar dapat digunakan oleh Pondok Pesantren Riyadlul Muttaqien, Admin, Pimpinan, Ustaz, Bendahara, Petugas, dan Wali Santri.\
+\
+Utamakan keamanan, kemudahan penggunaan, ketepatan pencatatan keuangan, transparansi dana umat, pengelolaan pendidikan pesantren, serta kemudahan komunikasi antara pesantren dan wali santri.\
+\
+Mulai dengan memeriksa lingkungan project, kemudian bangun fondasi aplikasi, database, autentikasi, dan modul-modul sesuai tahapan di atas. Jangan berhenti hanya pada perencanaan. Lanjutkan implementasi sampai seluruh fitur selesai dibuat, diuji, dan siap untuk deployment.\
+
+## Hasil akhir yang dituju
+
+**MY RIMUT**
+
+(Master prompt lengkap)
+
+**Pendidikan pesantren**
+
+Santri, ustaz, absensi, kitab kuning.
+
+**Keuangan**
+
+Kas, tagihan, akuntansi, laporan.
+
+**Dana umat**
+
+Zakat, shodaqoh, pembangunan.
+
+**Ibadah dan dakwah**
+
+Jadwal sholat personal, adzan, artikel.
+
+---
+
+**Website + PWA + Android APK**
+
+**Catatan:** Prompt ini merupakan spesifikasi pengembangan lengkap. Website, database, hosting, dan APK tetap perlu dibangun, dikonfigurasi, serta diuji di lingkungan Google Antigravity.
